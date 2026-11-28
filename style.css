@@ -1,6 +1,6 @@
 
 /* ==========================================
-   QRINOVA - CLEAN WEDDING EXPERIENCE
+   QRINOVA - WEDDING EXPERIENCE
    ========================================== */
 
 * {
@@ -20,7 +20,6 @@ body {
     font-family: Georgia, "Times New Roman", serif;
     color: #702c3d;
 
-    /* Wedding background */
     background-image: url("wedding-bg.png");
     background-size: cover;
     background-position: center center;
@@ -29,10 +28,7 @@ body {
     background-color: #fffaf5;
 }
 
-/* ==========================================
-   MAIN CONTENT
-   ========================================== */
-
+/* Main layout */
 .container {
     width: 100%;
     min-height: 100vh;
@@ -46,7 +42,7 @@ body {
     box-shadow: none;
 }
 
-/* Welcome and Thank You sections */
+/* Content sections */
 #welcomeSection,
 #thankYouSection {
     width: 100%;
@@ -61,30 +57,25 @@ body {
     padding: 10px;
 }
 
-/* ==========================================
-   WELCOME TEXT
-   ========================================== */
-
+/* Heading */
 h1 {
     font-size: clamp(23px, 5vw, 34px);
     line-height: 1.3;
     color: #782f43;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     text-align: center;
 }
 
+/* Text */
 p {
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: #75424b;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
-/* ==========================================
-   VIDEO
-   ========================================== */
-
+/* Video */
 video {
     display: block;
     width: 100%;
@@ -95,19 +86,16 @@ video {
     border: none;
     border-radius: 10px;
     box-shadow: none;
-    margin: 12px auto;
+    margin: 10px auto;
 }
 
-/* ==========================================
-   NAVIGATION BUTTON
-   ========================================== */
-
+/* Navigation button */
 button {
     display: block;
     width: auto;
     max-width: 90%;
-    padding: 13px 24px;
-    margin: 15px auto;
+    padding: 12px 22px;
+    margin: 12px auto;
 
     background: #783548;
     color: #ffffff;
@@ -134,19 +122,20 @@ body::before,
 }
 
 /* ==========================================
-   MOBILE DESIGN
+   MOBILE
    ========================================== */
 
 @media screen and (max-width: 600px) {
 
     body {
         background-attachment: scroll;
-        background-position: center center;
+        background-size: 100% 100%;
+        background-position: center top;
     }
 
     .container {
         min-height: 100svh;
-        padding: 15px;
+        padding: 10px;
         align-items: flex-start;
     }
 
@@ -154,60 +143,62 @@ body::before,
     #thankYouSection {
         width: 100%;
         padding: 5px;
-        transform: translateY(180px);
-    }
-
-    h1 {
-        font-size: 21px;
-        line-height: 1.3;
-        margin-bottom: 8px;
-    }
-
-    p {
-        font-size: 14px;
-        line-height: 1.4;
-        margin-bottom: 10px;
-    }
-
-    video {
-        width: 100%;
-        max-width: 240px;
-        max-height: 170px;
-        height: auto;
-        margin: 8px auto;
-        object-fit: contain;
-    }
-
-    button {
-        max-width: 90%;
-        font-size: 13px;
-        padding: 11px 17px;
-        margin: 10px auto;
-    }
-}
-
-/* ==========================================
-   SMALL MOBILE SCREENS
-   ========================================== */
-
-@media screen and (max-width: 360px) {
-
-    #welcomeSection,
-    #thankYouSection {
-        transform: translateY(150px);
+        transform: translateY(170px);
     }
 
     h1 {
         font-size: 19px;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+
+    p {
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 8px;
     }
 
     video {
-        max-width: 215px;
-        max-height: 150px;
+        width: 200px;
+        max-width: 200px;
+        max-height: 140px;
+        height: auto;
+        margin: 7px auto;
+        object-fit: contain;
     }
 
     button {
+        max-width: 85%;
         font-size: 12px;
-        padding: 10px 14px;
+        padding: 10px 15px;
+        margin: 8px auto;
+    }
+}
+
+/* Extra-small phones */
+@media screen and (max-width: 360px) {
+
+    #welcomeSection,
+    #thankYouSection {
+        transform: translateY(145px);
+    }
+
+    h1 {
+        font-size: 17px;
+    }
+
+    p {
+        font-size: 11px;
+    }
+
+    video {
+        width: 185px;
+        max-width: 185px;
+        max-height: 130px;
+    }
+
+    button {
+        font-size: 11px;
+        padding: 9px 12px;
     }
 }

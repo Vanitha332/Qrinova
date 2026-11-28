@@ -1,6 +1,6 @@
 
 /* ==========================================
-   QRINOVA - SIMPLE WEDDING BACKGROUND
+   QRINOVA - CLEAN WEDDING BACKGROUND DESIGN
    ========================================== */
 
 * {
@@ -15,148 +15,166 @@ html {
 
 body {
     min-height: 100vh;
-    padding: 20px;
+    width: 100%;
     overflow-x: hidden;
-
     font-family: Georgia, "Times New Roman", serif;
-    color: #783746;
+    color: #702c3d;
 
+    /* Your background image */
     background-image: url("wedding-bg.png");
     background-size: cover;
-    background-position: center;
+    background-position: center center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    background-color: #fffaf5;
 }
 
-/* ==========================================
-   MAIN CONTENT
-   ========================================== */
-
+/* Main content */
 .container {
     width: 100%;
-    max-width: 750px;
-    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Welcome and Thank You sections */
+#welcomeSection,
+#thankYouSection {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 10px;
+}
+
+/* Welcome heading */
+h1 {
+    font-size: clamp(23px, 5vw, 34px);
+    color: #782f43;
+    margin-bottom: 12px;
     text-align: center;
 }
 
-/* ==========================================
-   WELCOME SECTION
-   ========================================== */
-
-#welcomeSection {
-    padding: 20px 0;
-}
-
-h1 {
-    margin: 20px 0;
-
-    font-family: Georgia, serif;
-    font-size: clamp(28px, 5vw, 48px);
-    font-weight: normal;
-    color: #87364b;
-}
-
+/* Text */
 p {
-    margin: 15px auto 25px;
-
-    font-size: clamp(15px, 2vw, 19px);
-    line-height: 1.7;
-    color: #80545b;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #75424b;
+    text-align: center;
+    margin-bottom: 15px;
 }
 
-/* ==========================================
-   VIDEO
-   ========================================== */
-
+/* Videos */
 video {
     display: block;
-
     width: 100%;
-    max-width: 650px;
-    max-height: 70vh;
-
-    margin: 20px auto;
-
+    max-width: 280px;
+    max-height: 240px;
+    height: auto;
     object-fit: contain;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+    margin: 12px auto;
 }
 
-/* ==========================================
-   NAVIGATION BUTTON
-   ========================================== */
-
+/* Navigation button */
 button {
     display: block;
+    width: auto;
+    max-width: 90%;
+    padding: 13px 24px;
+    margin: 15px auto;
 
-    width: fit-content;
-    max-width: 100%;
+    background: #783548;
+    color: #ffffff;
 
-    margin: 25px auto;
-    padding: 15px 25px;
-
-    font-family: Georgia, serif;
-    font-size: 17px;
-
-    color: white;
-    background: #87364b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: bold;
 
     border: none;
-    border-radius: 8px;
-
+    border-radius: 30px;
     cursor: pointer;
+    box-shadow: none;
 }
 
-/* ==========================================
-   THANK-YOU SECTION
-   ========================================== */
-
-#thankYouSection {
-    padding: 20px 0;
+button:hover {
+    background: #63293b;
 }
 
-h2 {
-    margin: 20px auto;
-
-    font-family: Georgia, serif;
-    font-size: clamp(26px, 4vw, 42px);
-    font-weight: normal;
-    color: #87364b;
+/* Remove old floral overlays and decorations */
+body::before,
+.container::before,
+#welcomeSection::before {
+    content: none;
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE
-   ========================================== */
-
+/* Mobile design */
 @media screen and (max-width: 600px) {
 
     body {
-        padding: 12px;
         background-attachment: scroll;
+        background-position: center center;
     }
 
-    #welcomeSection {
-        padding: 15px 0;
+    .container {
+        min-height: 100svh;
+        padding: 15px;
+    }
+
+    #welcomeSection,
+    #thankYouSection {
+        padding: 5px;
     }
 
     h1 {
-        font-size: 30px;
+        font-size: 24px;
+        margin-bottom: 10px;
     }
 
     p {
-        font-size: 15px;
+        font-size: 14px;
+        margin-bottom: 10px;
     }
 
     video {
-        width: 100%;
-        max-height: 60vh;
+        max-width: 250px;
+        max-height: 200px;
+        margin: 10px auto;
     }
 
     button {
-        width: 100%;
-        padding: 15px 12px;
-        font-size: 16px;
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+}
+
+/* Small mobile screens */
+@media screen and (max-width: 360px) {
+
+    h1 {
+        font-size: 21px;
     }
 
-    h2 {
-        font-size: 27px;
+    video {
+        max-width: 220px;
+        max-height: 180px;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 11px 16px;
     }
 }

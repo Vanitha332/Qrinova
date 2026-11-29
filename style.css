@@ -75,18 +75,18 @@ p {
     margin-bottom: 12px;
 }
 
-/* Video */
+/* Video - Desktop */
 video {
     display: block;
     width: 100%;
-    max-width: 280px;
-    max-height: 240px;
+    max-width: 640px;
+    aspect-ratio: 2 / 1;
     height: auto;
-    object-fit: contain;
+    object-fit: cover;
     border: none;
-    border-radius: 10px;
+    border-radius: 0;
     box-shadow: none;
-    margin: 10px auto;
+    margin: 12px auto;
 }
 
 /* Navigation button */
@@ -158,13 +158,15 @@ body::before,
         margin-bottom: 8px;
     }
 
+    /* Video - Mobile */
     video {
-        width: 200px;
-        max-width: 200px;
-        max-height: 140px;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 2 / 1;
         height: auto;
+        max-height: none;
+        object-fit: cover;
         margin: 7px auto;
-        object-fit: contain;
     }
 
     button {
@@ -192,9 +194,12 @@ body::before,
     }
 
     video {
-        width: 185px;
-        max-width: 185px;
-        max-height: 130px;
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 2 / 1;
+        height: auto;
+        max-height: none;
+        object-fit: cover;
     }
 
     button {

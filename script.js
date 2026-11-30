@@ -16,6 +16,9 @@ const venueLng = 76.699837;
 // Arrival radius in metres
 const arrivalDistance = 100;
 
+// Maximum acceptable GPS accuracy in metres
+const maximumAccuracy = 100;
+
 // Tracking variables
 let arrived = false;
 let watchId = null;
@@ -151,6 +154,19 @@ function processLocation(position) {
 
     const accuracy = position.coords.accuracy;
 
+    // GPS accuracy information stays inside the browser
+    console.log("GPS accuracy:", accuracy, "metres");
+
+    // Ignore inaccurate GPS readings
+    if (accuracy > maximumAccuracy) {
+
+        console.log(
+            "GPS accuracy is too poor. Waiting for a better location."
+        );
+
+        return;
+    }
+
     // Calculate distance from wedding venue
     const distance = calculateDistance(
         guestLat,
@@ -159,14 +175,20 @@ function processLocation(position) {
         venueLng
     );
 
-    // GPS information stays inside the browser
-    // and is not displayed or saved.
-    console.log("GPS accuracy:", accuracy, "metres");
+    console.log(
+        "Distance from venue:",
+        Math.round(distance),
+        "metres"
+    );
 
     // Check whether guest is within 100 metres
     if (distance <= arrivalDistance) {
 
         showThankYouSection();
+
+    } else {
+
+        console.log("Guest is outside the 100-metre arrival zone.");
     }
 }
 

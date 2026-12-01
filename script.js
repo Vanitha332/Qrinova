@@ -1,8 +1,8 @@
-// ==========================================
-// QRINOVA - WEDDING LOCATION EXPERIENCE
-// Reliable GPS Arrival Detection
-// ==========================================
 
+/* ==========================================
+   QRINOVA - WEDDING LOCATION EXPERIENCE
+   GPS Arrival Detection
+   ========================================== */
 
 // ==========================================
 // NAVIGATION BUTTON
@@ -10,30 +10,25 @@
 
 const mapBtn = document.getElementById("mapBtn");
 
-
 // ==========================================
 // WEDDING DESTINATION
 // ==========================================
 
-const venue = "8MGX+4V3 VTU PG Studies MCA, MBA and MTech, Sathgalli, Rammanahalli, Karnataka 570029";
+const venue =
+    "8MGX+4V3 VTU PG Studies MCA, MBA and MTech, Sathgalli, Rammanahalli, Karnataka 570029";
 
 const venueLat = 12.325804;
 const venueLng = 76.699837;
-
 
 // ==========================================
 // ARRIVAL SETTINGS
 // ==========================================
 
-// Maximum distance from venue
-const arrivalDistance = 100;
+const arrivalDistance = 100; // metres
+const maximumAccuracy = 100; // metres
 
-// Maximum acceptable GPS accuracy
-const maximumAccuracy = 100;
-
-// Require consecutive reliable GPS readings
-const requiredConfirmations = 2;
-
+// Only one valid GPS confirmation is required
+const requiredConfirmations = 1;
 
 // ==========================================
 // TRACKING VARIABLES
@@ -42,7 +37,6 @@ const requiredConfirmations = 2;
 let arrived = false;
 let watchId = null;
 let arrivalConfirmations = 0;
-
 
 // ==========================================
 // GET PAGE ELEMENTS
@@ -54,9 +48,8 @@ const thankYou = document.getElementById("thankYouSection");
 const welcomeVideo = document.getElementById("welcomeVideo");
 const thankYouVideo = document.getElementById("thankYouVideo");
 
-
 // ==========================================
-// RESET EXPERIENCE ON FRESH PAGE LOAD
+// RESET EXPERIENCE
 // ==========================================
 
 function resetExperience() {
@@ -82,11 +75,10 @@ function resetExperience() {
         thankYouVideo.currentTime = 0;
     }
 
-    console.log("Qrinova experience reset.");
+    console.log("QRInnova experience reset.");
 }
 
 resetExperience();
-
 
 // ==========================================
 // STOP GPS TRACKING
@@ -104,7 +96,6 @@ function stopLocationTracking() {
     }
 }
 
-
 // ==========================================
 // SHOW THANK-YOU SECTION
 // ==========================================
@@ -116,7 +107,7 @@ function showThankYouSection() {
     if (!welcome || !thankYou) {
 
         console.error(
-            "Welcome or thank-you section is missing."
+            "Welcome or Thank You section is missing."
         );
 
         return;
@@ -124,7 +115,7 @@ function showThankYouSection() {
 
     arrived = true;
 
-    // Stop GPS after confirmed arrival
+    // Stop GPS after arrival
     stopLocationTracking();
 
     // Stop welcome video
@@ -132,7 +123,7 @@ function showThankYouSection() {
         welcomeVideo.pause();
     }
 
-    // Reset thank-you video
+    // Reset Thank You video
     if (thankYouVideo) {
 
         thankYouVideo.pause();
@@ -144,10 +135,9 @@ function showThankYouSection() {
     thankYou.style.display = "block";
 
     console.log(
-        "ARRIVAL CONFIRMED: Thank-you section displayed."
+        "ARRIVAL CONFIRMED: Thank You section displayed."
     );
 }
-
 
 // ==========================================
 // CALCULATE DISTANCE BETWEEN TWO LOCATIONS
@@ -172,7 +162,6 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
     );
 }
 
-
 // ==========================================
 // PROCESS GPS LOCATION
 // ==========================================
@@ -181,13 +170,36 @@ function processLocation(position) {
 
     if (arrived) return;
 
+    if (!position || !position.coords) {
+
+        console.error("Invalid GPS position received.");
+        return;
+    }
+
     const guestLat = position.coords.latitude;
     const guestLng = position.coords.longitude;
     const accuracy = position.coords.accuracy;
 
-    // --------------------------------------
+    // ======================================
+    // VALIDATE GPS COORDINATES
+    // ======================================
+
+    if (
+        !Number.isFinite(guestLat) ||
+        !Number.isFinite(guestLng) ||
+        guestLat < -90 ||
+        guestLat > 90 ||
+        guestLng < -180 ||
+        guestLng > 180
+    ) {
+
+        console.warn("Invalid GPS coordinates rejected.");
+        return;
+    }
+
+    // ======================================
     // CHECK GPS ACCURACY
-    // --------------------------------------
+    // ======================================
 
     console.log(
         "GPS accuracy:",
@@ -195,7 +207,6 @@ function processLocation(position) {
         "metres"
     );
 
-    // Reject poor GPS readings
     if (
         !Number.isFinite(accuracy) ||
         accuracy <= 0 ||
@@ -211,9 +222,9 @@ function processLocation(position) {
         return;
     }
 
-    // --------------------------------------
+    // ======================================
     // CALCULATE DISTANCE FROM VENUE
-    // --------------------------------------
+    // ======================================
 
     const distance = calculateDistance(
         guestLat,
@@ -228,9 +239,9 @@ function processLocation(position) {
         "metres"
     );
 
-    // --------------------------------------
+    // ======================================
     // CONSERVATIVE ARRIVAL CHECK
-    // --------------------------------------
+    // ======================================
 
     const estimatedDistanceWithAccuracy =
         distance + accuracy;
@@ -241,9 +252,9 @@ function processLocation(position) {
         "metres"
     );
 
-    // --------------------------------------
-    // CHECK WHETHER ARRIVAL IS CONFIRMED
-    // --------------------------------------
+    // ======================================
+    // CHECK ARRIVAL
+    // ======================================
 
     if (estimatedDistanceWithAccuracy <= arrivalDistance) {
 
@@ -256,7 +267,6 @@ function processLocation(position) {
             requiredConfirmations
         );
 
-        // Require 2 reliable readings
         if (
             arrivalConfirmations >= requiredConfirmations
         ) {
@@ -266,7 +276,6 @@ function processLocation(position) {
 
     } else {
 
-        // Reset confirmations if outside safe arrival zone
         arrivalConfirmations = 0;
 
         console.log(
@@ -274,7 +283,6 @@ function processLocation(position) {
         );
     }
 }
-
 
 // ==========================================
 // HANDLE GPS ERRORS
@@ -297,14 +305,12 @@ function handleLocationError(error) {
             "Location permission denied. Enable location permission for your browser."
         );
 
-        // Stop the watcher because permission is blocked
         if (watchId !== null) {
 
             navigator.geolocation.clearWatch(watchId);
 
             watchId = null;
         }
-
     }
 
     // Location unavailable
@@ -331,7 +337,6 @@ function handleLocationError(error) {
     }
 }
 
-
 // ==========================================
 // START GPS TRACKING
 // ==========================================
@@ -353,7 +358,7 @@ function startLocationTracking() {
     }
 
     console.log(
-        "Starting Qrinova GPS tracking..."
+        "Starting QRInnova GPS tracking..."
     );
 
     watchId = navigator.geolocation.watchPosition(
@@ -376,10 +381,9 @@ function startLocationTracking() {
     );
 
     console.log(
-        "Qrinova GPS watcher active."
+        "QRInnova GPS watcher active."
     );
 }
-
 
 // ==========================================
 // RESTART GPS TRACKING
@@ -387,19 +391,14 @@ function startLocationTracking() {
 
 function refreshLocation() {
 
-    // Do not restart after confirmed arrival
     if (arrived) return;
 
-    // Reset consecutive confirmations
     arrivalConfirmations = 0;
 
-    // Remove old watcher
     stopLocationTracking();
 
-    // Start a fresh watcher
     startLocationTracking();
 }
-
 
 // ==========================================
 // OPEN GOOGLE MAPS
@@ -415,18 +414,15 @@ if (mapBtn) {
 
         console.log("Opening Google Maps navigation.");
 
-        // Open Maps in the same tab
         window.location.href = mapUrl;
     });
 }
-
 
 // ==========================================
 // INITIAL GPS START
 // ==========================================
 
 startLocationTracking();
-
 
 // ==========================================
 // WHEN GUEST LEAVES / RETURNS
@@ -447,7 +443,6 @@ document.addEventListener(
     }
 );
 
-
 // ==========================================
 // WHEN BROWSER RESTORES PAGE
 // ==========================================
@@ -459,7 +454,6 @@ window.addEventListener(
         refreshLocation();
     }
 );
-
 
 // ==========================================
 // WHEN GUEST LEAVES THE PAGE

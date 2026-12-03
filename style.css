@@ -159,12 +159,11 @@ body::before,
     }
 
     #welcomeSection,
-    #thankYouSection {
+#thankYouSection {
     width: 100%;
     padding: 5px;
-    transform: none;
+    transform: translateY(170px);
 }
-    
 
     h1 {
         font-size: 19px;
@@ -212,9 +211,9 @@ body::before,
 /* Extra-small phones */
 @media screen and (max-width: 360px) {
 
-    #welcomeSection,
-    #thankYouSection {
-    transform: none;
+  #welcomeSection,
+#thankYouSection {
+    transform: translateY(145px);
 }
     h1 {
         font-size: 17px;

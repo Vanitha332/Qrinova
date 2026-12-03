@@ -160,10 +160,11 @@ body::before,
 
     #welcomeSection,
     #thankYouSection {
-        width: 100%;
-        padding: 5px;
-        transform: translateY(170px);
-    }
+    width: 100%;
+    padding: 5px;
+    transform: none;
+}
+    
 
     h1 {
         font-size: 19px;
@@ -213,9 +214,8 @@ body::before,
 
     #welcomeSection,
     #thankYouSection {
-        transform: translateY(145px);
-    }
-
+    transform: none;
+}
     h1 {
         font-size: 17px;
     }

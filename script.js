@@ -105,38 +105,36 @@ function showThankYouSection() {
     if (arrived) return;
 
     if (!welcome || !thankYou) {
-
-        console.error(
-            "Welcome or Thank You section is missing."
-        );
-
+        console.error("Welcome or Thank You section is missing.");
         return;
     }
 
     arrived = true;
 
-    // Stop GPS after arrival
+    // Stop GPS tracking
     stopLocationTracking();
 
-    // Stop welcome video
+    // Hide Welcome section and stop its video
+    welcome.style.display = "none";
+
     if (welcomeVideo) {
         welcomeVideo.pause();
+        welcomeVideo.currentTime = 0;
     }
 
-    // Reset Thank You video
+    // Show Thank You section
+    thankYou.style.display = "flex";
+
+    // Start Thank You video
     if (thankYouVideo) {
-
-        thankYouVideo.pause();
         thankYouVideo.currentTime = 0;
+
+        thankYouVideo.play().catch(error => {
+            console.warn("Thank You video autoplay was blocked:", error);
+        });
     }
 
-    // Switch sections
-    welcome.style.display = "none";
-    thankYou.style.display = "block";
-
-    console.log(
-        "ARRIVAL CONFIRMED: Thank You section displayed."
-    );
+    console.log("Arrival confirmed. Thank You section displayed.");
 }
 
 // ==========================================
